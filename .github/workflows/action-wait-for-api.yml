@@ -8,13 +8,16 @@ jobs:
     timeout-minutes: 2
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+      - name: Start a local status endpoint
+        run: |
+          node -e "require('http').createServer((req, res) => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ status: 'ok' })); }).listen(8080)" &
       - name: action-wait-for-api
         uses: ./ # Uses an action in the root directory
         with:
           timeout: "20"
           interval: "5"
-          url: "https://api.fabscale.cc/v1/status"
+          url: "http://localhost:8080/status"
           expected-response-field: "status"
 
   node-tests:
@@ -22,7 +25,10 @@ jobs:
     timeout-minutes: 2
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - name: Install dependencies
         run: yarn --frozen-lockfile
       - name: Run tests

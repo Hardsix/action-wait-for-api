@@ -16,7 +16,7 @@ describe('tryFetch', function () {
   afterEach(() => mockServer.stop());
 
   it('works with a simple GET request & status 200', async function () {
-    let endpointMock = await mockServer.get('/status').thenReply(200);
+    let endpointMock = await mockServer.forGet('/status').thenReply(200);
 
     await tryFetch({
       url: 'http://localhost:8080/status',
@@ -34,8 +34,8 @@ describe('tryFetch', function () {
   it('retries API request', async function () {
     let status = 400;
 
-    let endpointMock = await mockServer.get('/status').thenCallback(() => {
-      return { status };
+    let endpointMock = await mockServer.forGet('/status').thenCallback(() => {
+      return { statusCode: status };
     });
 
     let promise = tryFetch({
@@ -58,7 +58,7 @@ describe('tryFetch', function () {
   });
 
   it('times out after defined time', async function () {
-    let endpointMock = await mockServer.get('/status').thenReply(400);
+    let endpointMock = await mockServer.forGet('/status').thenReply(400);
     let error;
 
     try {
@@ -80,7 +80,7 @@ describe('tryFetch', function () {
   });
 
   it('works with a simple GET request & status 204', async function () {
-    let endpointMock = await mockServer.get('/status').thenReply(204);
+    let endpointMock = await mockServer.forGet('/status').thenReply(204);
 
     await tryFetch({
       url: 'http://localhost:8080/status',
@@ -97,7 +97,7 @@ describe('tryFetch', function () {
 
   it('works with an expectedResponseField', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ version: '1.0.0' }));
 
     await tryFetch({
@@ -116,7 +116,7 @@ describe('tryFetch', function () {
 
   it('works with a nested expectedResponseField', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ user: { name: 'John' } }));
 
     await tryFetch({
@@ -135,7 +135,7 @@ describe('tryFetch', function () {
 
   it('works with an expectedResponseField & expectedResponseFieldValue', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ version: '1.0.0' }));
 
     await tryFetch({
@@ -155,7 +155,7 @@ describe('tryFetch', function () {
 
   it('works with an expectedResponseField & a numeric expectedResponseFieldValue', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ version: 20 }));
 
     await tryFetch({
@@ -175,7 +175,7 @@ describe('tryFetch', function () {
 
   it('works with a nested expectedResponseField & expectedResponseFieldValue', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ user: { name: 'John' } }));
 
     await tryFetch({
@@ -195,7 +195,7 @@ describe('tryFetch', function () {
 
   it('works with a missing expectedResponseField', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ version: '1.0.0' }));
 
     let error;
@@ -221,7 +221,7 @@ describe('tryFetch', function () {
 
   it('works with an incorrect expectedResponseFieldValue', async function () {
     let endpointMock = await mockServer
-      .get('/status')
+      .forGet('/status')
       .thenReply(200, JSON.stringify({ version: '1.0.0' }));
 
     let error;
@@ -249,8 +249,8 @@ describe('tryFetch', function () {
   it('retries API request with expectedResponseFieldValue', async function () {
     let version = 1;
 
-    let endpointMock = await mockServer.get('/status').thenCallback(() => {
-      return { status: 200, body: JSON.stringify({ version }) };
+    let endpointMock = await mockServer.forGet('/status').thenCallback(() => {
+      return { statusCode: 200, body: JSON.stringify({ version }) };
     });
 
     let promise = tryFetch({

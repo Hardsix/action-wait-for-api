@@ -7,18 +7,23 @@
   "author": "Francesco Novy<francesconovy@gmail.com>",
   "private": false,
   "scripts": {
-    "test": "node tests",
+    "test": "mocha tests/try-fetch-test.js",
     "build": "ncc build index.js --license licenses.txt"
   },
   "dependencies": {
-    "@actions/core": "^1.2.6",
-    "node-fetch": "^2.6.1"
+    "@actions/core": "^2.0.3",
+    "node-fetch": "^2.7.0"
   },
   "devDependencies": {
-    "@vercel/ncc": "^0.24.1",
-    "chai": "^4.2.0",
+    "@vercel/ncc": "^0.45.0",
+    "chai": "^4.5.0",
     "chai-fetch": "^0.3.1",
-    "mocha": "^8.2.0",
-    "mockttp": "^1.0.3"
+    "mocha": "^12.0.3",
+    "mockttp": "^4.7.0"
+  },
+  "resolutions": {
+    "basic-ftp": "^6.2.4",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
